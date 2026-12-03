@@ -7,11 +7,10 @@ public class GreenZone extends AbstractZone {
     private final double innerRadius;
     private final double outerRadius;
 
-    public GreenZone(String name, Location center, double innerRadius, double outerRadius)
-    {
+    public GreenZone(String name, Location center, double innerRadius, double outerRadius) {
         super(name, center);
-        this.innerRadius=innerRadius;
-        this.outerRadius=outerRadius;
+        this.innerRadius = innerRadius;
+        this.outerRadius = outerRadius;
     }
 
     @Override
@@ -20,15 +19,14 @@ public class GreenZone extends AbstractZone {
     }
 
     @Override
-    public boolean contains(Location location)
-    {
-        if(location == null)
-        {
+    public boolean contains(Location location) {
+        if (location == null) {
             return false;
         }
 
-        double distance = Math.sqrt(Math.pow((location.x()-center.x()), 2) + Math.pow((location.y()-center.y()), 2));
+        double distance =
+            Math.sqrt(Math.pow((location.x() - center.x()), 2) + Math.pow((location.y() - center.y()), 2));
 
-        return distance>innerRadius && distance<=outerRadius;
+        return distance > innerRadius && distance <= outerRadius;
     }
 }

@@ -15,7 +15,7 @@ import java.util.Arrays;
 
 public class UrbanMobilityCenter implements ParkingClientAPI, ParkingInspectorAPI {
 
-    private static final int capacity = 10;
+    private static final int CAPACITY = 10;
 
     private static final class Payment {
         private final LicensePlate plate;
@@ -32,7 +32,7 @@ public class UrbanMobilityCenter implements ParkingClientAPI, ParkingInspectorAP
 
         private boolean covers(LicensePlate plate, ParkingZone zone, LocalDateTime moment) {
             return this.plate.equals(plate) && this.zone == zone
-                    && !moment.isBefore(from) && !moment.isAfter(until);
+                && !moment.isBefore(from) && !moment.isAfter(until);
         }
     }
 
@@ -45,7 +45,7 @@ public class UrbanMobilityCenter implements ParkingClientAPI, ParkingInspectorAP
     public UrbanMobilityCenter(BlueZone blueZone, GreenZone greenZone) {
         this.blueZone = blueZone;
         this.greenZone = greenZone;
-        this.payments = new Payment[capacity];
+        this.payments = new Payment[CAPACITY];
         this.paymentCount = 0;
     }
 
@@ -72,7 +72,7 @@ public class UrbanMobilityCenter implements ParkingClientAPI, ParkingInspectorAP
 
     @Override
     public Sanction inspect(Vehicle vehicle, Location location, LocalDateTime moment) {
-        if (vehicle == null || vehicle.getLicensePlate() == null|| location == null || moment == null) {
+        if (vehicle == null || vehicle.getLicensePlate() == null || location == null || moment == null) {
             return null;
         }
 

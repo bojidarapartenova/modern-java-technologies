@@ -2,16 +2,14 @@ package bg.sofia.uni.fmi.mjt.parking.zone;
 
 import bg.sofia.uni.fmi.mjt.parking.location.Location;
 
-public class BlueZone extends AbstractZone{
+public class BlueZone extends AbstractZone {
 
     private final double radius;
 
-    public BlueZone(String name, Location center, double radius)
-    {
+    public BlueZone(String name, Location center, double radius) {
         super(name, center);
-        this.radius=radius;
+        this.radius = radius;
     }
-
 
     @Override
     public String getSmsNumber() {
@@ -19,15 +17,14 @@ public class BlueZone extends AbstractZone{
     }
 
     @Override
-    public boolean contains(Location location)
-    {
-        if(location == null)
-        {
+    public boolean contains(Location location) {
+        if (location == null) {
             return false;
         }
 
-        double distance = Math.sqrt(Math.pow((location.x()-center.x()), 2) + Math.pow((location.y()-center.y()), 2));
+        double distance =
+            Math.sqrt(Math.pow((location.x() - center.x()), 2) + Math.pow((location.y() - center.y()), 2));
 
-        return distance<=radius;
+        return distance <= radius;
     }
 }
