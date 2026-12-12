@@ -5,6 +5,7 @@ import bg.sofia.uni.fmi.mjt.boardgames.model.BoardGame;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.Reader;
+import java.io.UncheckedIOException;
 import java.util.List;
 import java.util.Objects;
 
@@ -33,17 +34,21 @@ public class BoardGameLoader {
 
         BufferedReader bufferedReader = new BufferedReader(reader);
 
-        return bufferedReader.lines()
-            .skip(1)
-            .filter(l -> !l.isBlank())
-            .map(l -> {
-                try {
-                    return BoardGame.of(l);
-                } catch (IllegalArgumentException e) {
-                    return null;
-                }
-            })
-            .filter(Objects::nonNull)
-            .toList();
+        try {
+            return bufferedReader.lines()
+                .skip(1)
+                .filter(l -> !l.isBlank())
+                .map(l -> {
+                    try {
+                        return BoardGame.of(l);
+                    } catch (IllegalArgumentException e) {
+                        return null;
+                    }
+                })
+                .filter(Objects::nonNull)
+                .toList();
+        } catch (UncheckedIOException e) {
+            throw e.getCause();
+        }
     }
 }
