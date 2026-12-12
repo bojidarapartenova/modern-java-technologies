@@ -14,7 +14,7 @@ public record Model(String id, Set<Capability> capabilities, BigDecimal costPerK
             throw new IllegalArgumentException("Capabilities cannot be empty");
         }
 
-        for (Capability capability: capabilities) {
+        for (Capability capability : capabilities) {
             if (capability == null) {
                 throw new IllegalArgumentException("Capabilities cannot contain null");
             }
