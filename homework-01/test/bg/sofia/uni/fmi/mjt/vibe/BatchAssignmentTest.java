@@ -1,3 +1,5 @@
+package bg.sofia.uni.fmi.mjt.vibe;
+
 import bg.sofia.uni.fmi.mjt.vibe.entity.BatchAssignment;
 import org.junit.jupiter.api.Test;
 
@@ -14,7 +16,7 @@ public class BatchAssignmentTest {
     @Test
     void testBatchAssignmentWithNullPromptToModelThrowsException() {
         assertThrows(IllegalArgumentException.class,
-            ()->new BatchAssignment(null, createValidUnassignedPromptIds(), 1));
+            () -> new BatchAssignment(null, createValidUnassignedPromptIds(), 1));
     }
 
     @Test
@@ -23,7 +25,7 @@ public class BatchAssignmentTest {
         invalidPromptToModel.put(null, "m3");
 
         assertThrows(IllegalArgumentException.class,
-            ()->new BatchAssignment(invalidPromptToModel, createValidUnassignedPromptIds(), 1));
+            () -> new BatchAssignment(invalidPromptToModel, createValidUnassignedPromptIds(), 1));
     }
 
     @Test
@@ -32,7 +34,7 @@ public class BatchAssignmentTest {
         invalidPromptToModel.put(" ", "m3");
 
         assertThrows(IllegalArgumentException.class,
-            ()->new BatchAssignment(invalidPromptToModel, createValidUnassignedPromptIds(), 1));
+            () -> new BatchAssignment(invalidPromptToModel, createValidUnassignedPromptIds(), 1));
     }
 
     @Test
@@ -41,7 +43,7 @@ public class BatchAssignmentTest {
         invalidPromptToModel.put("p3", null);
 
         assertThrows(IllegalArgumentException.class,
-            ()->new BatchAssignment(invalidPromptToModel, createValidUnassignedPromptIds(), 1));
+            () -> new BatchAssignment(invalidPromptToModel, createValidUnassignedPromptIds(), 1));
     }
 
     @Test
@@ -50,13 +52,13 @@ public class BatchAssignmentTest {
         invalidPromptToModel.put("p3", " ");
 
         assertThrows(IllegalArgumentException.class,
-            ()->new BatchAssignment(invalidPromptToModel, createValidUnassignedPromptIds(), 1));
+            () -> new BatchAssignment(invalidPromptToModel, createValidUnassignedPromptIds(), 1));
     }
 
     @Test
     void testBatchAssignmentWithNullUnassignedPromptIdsThrowsException() {
         assertThrows(IllegalArgumentException.class,
-            ()->new BatchAssignment(createValidPromptToModel(), null, 1));
+            () -> new BatchAssignment(createValidPromptToModel(), null, 1));
     }
 
     @Test
@@ -65,7 +67,7 @@ public class BatchAssignmentTest {
         invalidUnassignedPromptIds.add(null);
 
         assertThrows(IllegalArgumentException.class,
-            ()->new BatchAssignment(createValidPromptToModel(), invalidUnassignedPromptIds, 1));
+            () -> new BatchAssignment(createValidPromptToModel(), invalidUnassignedPromptIds, 1));
     }
 
     @Test
@@ -74,33 +76,33 @@ public class BatchAssignmentTest {
         invalidUnassignedPromptIds.add(" ");
 
         assertThrows(IllegalArgumentException.class,
-            ()->new BatchAssignment(createValidPromptToModel(), invalidUnassignedPromptIds, 1));
+            () -> new BatchAssignment(createValidPromptToModel(), invalidUnassignedPromptIds, 1));
     }
 
     @Test
     void testBatchAssignmentWithNegativeTotalScoreThrowsException() {
         assertThrows(IllegalArgumentException.class,
-            ()->new BatchAssignment(createValidPromptToModel(), createValidUnassignedPromptIds(), -1));
+            () -> new BatchAssignment(createValidPromptToModel(), createValidUnassignedPromptIds(), -1));
     }
 
     @Test
     void testBatchAssignmentWithPositiveInfinityTotalScoreThrowsException() {
         assertThrows(IllegalArgumentException.class,
-            ()->new BatchAssignment(createValidPromptToModel(), createValidUnassignedPromptIds(),
+            () -> new BatchAssignment(createValidPromptToModel(), createValidUnassignedPromptIds(),
                 Double.POSITIVE_INFINITY));
     }
 
     @Test
     void testBatchAssignmentWithNegativeInfinityTotalScoreThrowsException() {
         assertThrows(IllegalArgumentException.class,
-            ()->new BatchAssignment(createValidPromptToModel(), createValidUnassignedPromptIds(),
+            () -> new BatchAssignment(createValidPromptToModel(), createValidUnassignedPromptIds(),
                 Double.NEGATIVE_INFINITY));
     }
 
     @Test
     void testBatchAssignmentWithNaNTotalScoreThrowsException() {
         assertThrows(IllegalArgumentException.class,
-            ()->new BatchAssignment(createValidPromptToModel(), createValidUnassignedPromptIds(),
+            () -> new BatchAssignment(createValidPromptToModel(), createValidUnassignedPromptIds(),
                 Double.NaN));
     }
 
@@ -144,10 +146,10 @@ public class BatchAssignmentTest {
         BatchAssignment batchAssignment = new BatchAssignment(createValidPromptToModel(),
             createValidUnassignedPromptIds(), 1);
 
-        Map<String, String>  promptToModel = batchAssignment.promptToModel();
+        Map<String, String> promptToModel = batchAssignment.promptToModel();
 
         assertThrows(UnsupportedOperationException.class,
-            ()->promptToModel.put("p3", "m3"));
+            () -> promptToModel.put("p3", "m3"));
     }
 
     @Test
@@ -170,7 +172,7 @@ public class BatchAssignmentTest {
         List<String> unassignedPromptIds = batchAssignment.unassignedPromptIds();
 
         assertThrows(UnsupportedOperationException.class,
-            ()->unassignedPromptIds.add("p5"));
+            () -> unassignedPromptIds.add("p5"));
     }
 
     private Map<String, String> createValidPromptToModel() {

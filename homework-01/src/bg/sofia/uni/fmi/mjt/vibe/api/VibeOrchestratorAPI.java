@@ -65,7 +65,7 @@ public interface VibeOrchestratorAPI {
      * @param prompts  the batch to assign
      * @param strategy the scoring strategy used to rank (prompt, model) pairs
      * @return a BatchAssignment describing which prompt went to which model (and the
-     *         unassigned prompts), computed with the greedy algorithm specified below
+     * unassigned prompts), computed with the greedy algorithm specified below
      * @throws IllegalArgumentException if prompts is null, contains null, or strategy is null
      */
     BatchAssignment routeBatch(List<Prompt> prompts, ScoringStrategy strategy);
@@ -88,7 +88,7 @@ public interface VibeOrchestratorAPI {
      * Analysis" section below for the exact definition of "unlock".
      *
      * @return an unmodifiable list of gaps, sorted by unlockedPromptCount desc, then
-     *         by capability declaration order; at most 'limit' entries
+     * by capability declaration order; at most 'limit' entries
      * @throws IllegalArgumentException if prompts is null, contains null, or limit is non-positive
      */
     List<CapabilityGap> analyzeCapabilityGaps(List<Prompt> prompts, int limit);

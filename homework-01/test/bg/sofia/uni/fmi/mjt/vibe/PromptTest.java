@@ -1,3 +1,5 @@
+package bg.sofia.uni.fmi.mjt.vibe;
+
 import bg.sofia.uni.fmi.mjt.vibe.entity.Capability;
 import bg.sofia.uni.fmi.mjt.vibe.entity.Prompt;
 import org.junit.jupiter.api.Test;
@@ -107,7 +109,7 @@ public class PromptTest {
 
         Set<Capability> requiredCapabilities = prompt.requiredCapabilities();
 
-        assertThrows(UnsupportedOperationException.class, ()->requiredCapabilities.add(Capability.AUDIO));
+        assertThrows(UnsupportedOperationException.class, () -> requiredCapabilities.add(Capability.AUDIO));
     }
 
     private Set<Capability> createValidCapabilities() {

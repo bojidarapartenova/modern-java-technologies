@@ -211,9 +211,7 @@ public class VibeOrchestrator implements VibeOrchestratorAPI {
 
     private boolean isEligible(Model m, Prompt p) {
         return m.capabilities().containsAll(p.requiredCapabilities())
-            && m.contextWindowTokens() >= p.estimatedTokens()
-            && m.costPerKToken().compareTo(p.maxCostPerKToken()) <= 0
-            && m.latencyMillis() <= p.maxLatencyMillis();
+            && meetsLimits(m, p);
     }
 
     private List<ScoredPair> buildScoredPairs(List<Prompt> prompts, ScoringStrategy strategy) {

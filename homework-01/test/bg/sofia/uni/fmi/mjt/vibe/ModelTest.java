@@ -1,3 +1,5 @@
+package bg.sofia.uni.fmi.mjt.vibe;
+
 import bg.sofia.uni.fmi.mjt.vibe.entity.Capability;
 import bg.sofia.uni.fmi.mjt.vibe.entity.Model;
 import org.junit.jupiter.api.Test;

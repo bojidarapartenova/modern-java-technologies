@@ -1,3 +1,5 @@
+package bg.sofia.uni.fmi.mjt.vibe;
+
 import bg.sofia.uni.fmi.mjt.vibe.entity.Capability;
 import bg.sofia.uni.fmi.mjt.vibe.entity.Model;
 import bg.sofia.uni.fmi.mjt.vibe.entity.Prompt;
@@ -109,7 +111,7 @@ public class RoutingResultTest {
 
         List<Model> alternatives = routingResult.alternatives();
 
-        assertThrows(UnsupportedOperationException.class, ()->alternatives.add(createModel("m2")));
+        assertThrows(UnsupportedOperationException.class, () -> alternatives.add(createModel("m2")));
     }
 
     private Prompt createPrompt() {

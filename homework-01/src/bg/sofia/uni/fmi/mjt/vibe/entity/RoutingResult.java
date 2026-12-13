@@ -20,7 +20,7 @@ public record RoutingResult(Prompt prompt, Model chosenModel, double score, List
             throw new IllegalArgumentException("Alternatives cannot be null");
         }
 
-        for (Model alternative: alternatives) {
+        for (Model alternative : alternatives) {
             if (alternative == null) {
                 throw new IllegalArgumentException("Alternatives cannot contain null");
             }

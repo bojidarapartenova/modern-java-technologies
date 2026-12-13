@@ -14,7 +14,7 @@ public record Prompt(String id, Set<Capability> requiredCapabilities, int estima
             throw new IllegalArgumentException("Required capabilities cannot be empty");
         }
 
-        for (Capability requiredCapability: requiredCapabilities) {
+        for (Capability requiredCapability : requiredCapabilities) {
             if (requiredCapability == null) {
                 throw new IllegalArgumentException("Required capabilities cannot contain null");
             }

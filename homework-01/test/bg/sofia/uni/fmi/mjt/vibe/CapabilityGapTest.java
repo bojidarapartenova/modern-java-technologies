@@ -1,3 +1,5 @@
+package bg.sofia.uni.fmi.mjt.vibe;
+
 import bg.sofia.uni.fmi.mjt.vibe.entity.Capability;
 import bg.sofia.uni.fmi.mjt.vibe.entity.CapabilityGap;
 import org.junit.jupiter.api.Test;
@@ -9,13 +11,13 @@ public class CapabilityGapTest {
     @Test
     void testCapabilityGapWithNullCapabilityThrowsException() {
         assertThrows(IllegalArgumentException.class,
-            ()->new CapabilityGap(null, 1));
+            () -> new CapabilityGap(null, 1));
     }
 
     @Test
     void testCapabilityGapWithNegativeUnlockedPromptCountThrowsException() {
         assertThrows(IllegalArgumentException.class,
-            ()->new CapabilityGap(Capability.CODING, -1));
+            () -> new CapabilityGap(Capability.CODING, -1));
     }
 
     @Test

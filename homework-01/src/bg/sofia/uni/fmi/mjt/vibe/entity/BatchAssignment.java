@@ -10,7 +10,7 @@ public record BatchAssignment(Map<String, String> promptToModel, List<String> un
             throw new IllegalArgumentException("Prompt to model cannot be null");
         }
 
-        for (var entry: promptToModel.entrySet()) {
+        for (var entry : promptToModel.entrySet()) {
             if (entry.getKey() == null || entry.getKey().isBlank()
                 || entry.getValue() == null || entry.getValue().isBlank()) {
                 throw new IllegalArgumentException("Prompt to model cannot contain null or blank");
@@ -21,7 +21,7 @@ public record BatchAssignment(Map<String, String> promptToModel, List<String> un
             throw new IllegalArgumentException("Unassigned prompt ids cannot be null");
         }
 
-        for (String id: unassignedPromptIds) {
+        for (String id : unassignedPromptIds) {
             if (id == null || id.isBlank()) {
                 throw new IllegalArgumentException("Unassigned prompt ids cannot contain null or blank");
             }
